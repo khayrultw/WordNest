@@ -1,11 +1,11 @@
-# 🧒 WordKids — Mobile Word Learning App
+# 🧒 WordNest — Mobile Word Learning App
 ### A Compose Multiplatform (Kotlin) App for Young Non-English Speakers
 
 ---
 
 ## 📌 Overview
 
-WordKids is a simple, visual mobile app designed to help young children (ages 3–7) learn English vocabulary. The child sees a picture, hears the word spoken aloud, and drags shuffled letter tiles to form the correct word. Words repeat intentionally to reinforce memory — each correct answer earns points, and reaching point milestones earns the child a real-world reward chosen by their parent. No reading ability required to play. The app targets both Android and iOS from a single Kotlin codebase using Compose Multiplatform (CMP).
+WordNest is a simple, visual mobile app designed to help young children (ages 3–7) learn English vocabulary. The child sees a picture, hears the word spoken aloud, and drags shuffled letter tiles to form the correct word. Words repeat intentionally to reinforce memory — each correct answer earns points, and reaching point milestones earns the child a real-world reward chosen by their parent. No reading ability required to play. The app targets both Android and iOS from a single Kotlin codebase using Compose Multiplatform (CMP).
 
 ---
 
@@ -14,7 +14,7 @@ WordKids is a simple, visual mobile app designed to help young children (ages 3�
 ```bash
 # Clone the repository
 git clone <repo-url>
-cd wordkids
+cd wordnest
 
 # Build and run on Android
 ./gradlew :composeApp:assembleDebug
@@ -83,7 +83,7 @@ No menus to navigate. No instructions to read. The loop is self-explanatory from
 ## 📁 Project Structure
 
 ```
-wordkids/
+wordnest/
 ├── composeApp/
 │   └── src/
 │       ├── commonMain/

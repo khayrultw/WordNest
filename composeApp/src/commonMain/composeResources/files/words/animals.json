@@ -1,0 +1,43 @@
+[
+  {
+    "id": 1,
+    "text": "CAT",
+    "imagePath": "cat.png",
+    "audioPath": "cat.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 2,
+    "text": "DOG",
+    "imagePath": "dog.png",
+    "audioPath": "dog.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 3,
+    "text": "COW",
+    "imagePath": "cow.png",
+    "audioPath": "cow.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 4,
+    "text": "HEN",
+    "imagePath": "hen.png",
+    "audioPath": "hen.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 5,
+    "text": "PIG",
+    "imagePath": "pig.png",
+    "audioPath": "pig.mp3",
+    "category": "animals",
+    "level": 1
+  }
+]
+
