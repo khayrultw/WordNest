@@ -6,6 +6,7 @@ import com.kht.testapp.data.Word
 import com.kht.testapp.data.WordRepository
 import com.kht.testapp.domain.GameEngine
 import com.kht.testapp.domain.LetterTile
+import com.kht.testapp.util.AudioPlayer
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,6 +23,7 @@ data class GameUiState(
     val slots: List<Char?> = emptyList(),
     val isCorrect: Boolean = false,
     val isWrongComplete: Boolean = false,
+    val showCelebration: Boolean = false,
     val wordsCompletedThisSession: Int = 0,
     val sessionSize: Int = 10,
     val isSessionComplete: Boolean = false,
@@ -32,11 +34,13 @@ data class GameUiState(
  * ViewModel for the core game loop.
  *
  * Manages word loading, letter tile shuffling, slot placement,
- * answer checking, and auto-advance after correct answers.
+ * answer checking, audio playback (TTS + sound effects),
+ * and auto-advance after correct answers.
  */
 class GameViewModel(
     private val wordRepository: WordRepository,
     private val gameEngine: GameEngine,
+    private val audioPlayer: AudioPlayer,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(GameUiState())
@@ -69,6 +73,7 @@ class GameViewModel(
 
     /**
      * Loads the next word from the pool, shuffles its letters, and resets slots.
+     * Auto-plays the word audio after a short delay for screen settle.
      */
     fun loadNextWord() {
         if (wordPool.isEmpty()) return
@@ -97,13 +102,29 @@ class GameViewModel(
                 slots = emptySlots,
                 isCorrect = false,
                 isWrongComplete = false,
+                showCelebration = false,
                 isLoading = false,
             )
+        }
+
+        // Auto-play word audio after a 300ms delay so the screen has settled
+        viewModelScope.launch {
+            delay(300L)
+            audioPlayer.speakWord(word.text)
         }
     }
 
     /**
+     * Replays the current word audio when the speaker button is tapped.
+     */
+    fun replayWordAudio() {
+        val word = _uiState.value.currentWord ?: return
+        audioPlayer.speakWord(word.text)
+    }
+
+    /**
      * Places a letter tile into the next available empty slot.
+     * Plays the phonics sound of the letter before placement.
      * Automatically checks the answer if all slots become filled.
      */
     fun placeLetter(tile: LetterTile) {
@@ -115,6 +136,9 @@ class GameViewModel(
         // Find next empty slot
         val emptyIndex = state.slots.indexOfFirst { it == null }
         if (emptyIndex == -1) return // All slots full
+
+        // Play phonics sound for this letter
+        audioPlayer.speakLetter(tile.letter)
 
         // Mark tile as placed
         val updatedTiles = state.letterTiles.map {
@@ -173,26 +197,42 @@ class GameViewModel(
     }
 
     /**
-     * Handles a correct answer: celebration state + auto-advance after 1.5s.
+     * Handles a correct answer:
+     * - Plays correct chime
+     * - Shows celebration overlay (confetti)
+     * - Auto-advances to next word after 2s
      */
     private fun onCorrectAnswer() {
+        audioPlayer.playCorrectSound()
+
         _uiState.update {
             it.copy(
                 isCorrect = true,
+                showCelebration = true,
                 wordsCompletedThisSession = it.wordsCompletedThisSession + 1,
             )
         }
 
         viewModelScope.launch {
-            delay(1500L)
+            // Speak the word during celebration
+            delay(300L)
+            _uiState.value.currentWord?.let { audioPlayer.speakWord(it.text) }
+
+            // Wait for celebration to finish, then advance
+            delay(1700L)
             loadNextWord()
         }
     }
 
     /**
-     * Handles a wrong complete answer: eject the last placed tile.
+     * Handles a wrong complete answer:
+     * - Plays wrong tap sound
+     * - Triggers shake + red flash animation
+     * - Ejects the last placed tile after animation
      */
     private fun onWrongAnswer() {
+        audioPlayer.playWrongSound()
+
         _uiState.update { it.copy(isWrongComplete = true) }
 
         viewModelScope.launch {
@@ -212,5 +252,10 @@ class GameViewModel(
             removeLetter(lastFilledIndex)
         }
         _uiState.update { it.copy(isWrongComplete = false) }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        audioPlayer.release()
     }
 }

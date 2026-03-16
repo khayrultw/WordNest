@@ -1,5 +1,8 @@
 package com.kht.testapp.ui.game
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -16,7 +19,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * Main game screen — assembles PictureCard, LetterSlots, LetterTiles,
- * progress dots, points counter, and speaker button.
+ * progress dots, points counter, speaker button, and celebration overlay.
  *
  * Wired to GameViewModel via Koin.
  */
@@ -84,99 +87,116 @@ fun GameScreen(
                 }
             }
         } else {
-            // Active game state
-            Column(
+            // Active game state — use Box for layering game content + celebration overlay
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(horizontal = 20.dp, vertical = 12.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                    .padding(paddingValues),
             ) {
-                // === Top bar: points counter + speaker icon ===
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                // === Game content layer ===
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    // Points counter placeholder
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = PointsGold.copy(alpha = 0.2f)
-                        ),
-                        shape = RoundedCornerShape(12.dp),
+                    // === Top bar: points counter + speaker icon ===
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(
-                            text = "🪙 0",
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        // Points counter placeholder
+                        Card(
+                            colors = CardDefaults.cardColors(
+                                containerColor = PointsGold.copy(alpha = 0.2f)
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                        ) {
+                            Text(
+                                text = "🪙 0",
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            )
+                        }
+
+                        // Speaker icon — replays word audio via TTS
+                        IconButton(onClick = { viewModel.replayWordAudio() }) {
+                            Text("🔊", style = MaterialTheme.typography.headlineMedium)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // === Picture card ===
+                    state.currentWord?.let { word ->
+                        PictureCard(
+                            wordText = word.text,
+                            imagePath = word.imagePath,
+                            isCorrect = state.isCorrect,
                         )
                     }
 
-                    // Speaker icon — stubbed for Sprint 3
-                    IconButton(onClick = { /* TODO: Sprint 3 — play word audio */ }) {
-                        Text("🔊", style = MaterialTheme.typography.headlineMedium)
-                    }
-                }
+                    Spacer(modifier = Modifier.height(28.dp))
 
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // === Picture card ===
-                state.currentWord?.let { word ->
-                    PictureCard(
-                        wordText = word.text,
-                        imagePath = word.imagePath,
+                    // === Letter slots ===
+                    LetterSlots(
+                        slots = state.slots,
                         isCorrect = state.isCorrect,
+                        isWrongComplete = state.isWrongComplete,
+                        onSlotTapped = { index -> viewModel.removeLetter(index) },
+                        modifier = Modifier.fillMaxWidth(),
                     )
-                }
 
-                Spacer(modifier = Modifier.height(28.dp))
+                    Spacer(modifier = Modifier.height(28.dp))
 
-                // === Letter slots ===
-                LetterSlots(
-                    slots = state.slots,
-                    isCorrect = state.isCorrect,
-                    isWrongComplete = state.isWrongComplete,
-                    onSlotTapped = { index -> viewModel.removeLetter(index) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                    // === Letter tiles ===
+                    LetterTiles(
+                        tiles = state.letterTiles,
+                        onTileTapped = { tile -> viewModel.placeLetter(tile) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
 
-                Spacer(modifier = Modifier.height(28.dp))
+                    Spacer(modifier = Modifier.weight(1f))
 
-                // === Letter tiles ===
-                LetterTiles(
-                    tiles = state.letterTiles,
-                    onTileTapped = { tile -> viewModel.placeLetter(tile) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                    // === Progress dots ===
+                    Row(
+                        horizontalArrangement = Arrangement.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        repeat(state.sessionSize) { index ->
+                            Text(
+                                text = if (index < state.wordsCompletedThisSession) "●" else "○",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = if (index < state.wordsCompletedThisSession)
+                                    CorrectGreen
+                                else
+                                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                                modifier = Modifier.padding(horizontal = 3.dp),
+                            )
+                        }
+                    }
 
-                Spacer(modifier = Modifier.weight(1f))
+                    Spacer(modifier = Modifier.height(12.dp))
 
-                // === Progress dots ===
-                Row(
-                    horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    repeat(state.sessionSize) { index ->
-                        Text(
-                            text = if (index < state.wordsCompletedThisSession) "●" else "○",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = if (index < state.wordsCompletedThisSession)
-                                CorrectGreen
-                            else
-                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                            modifier = Modifier.padding(horizontal = 3.dp),
-                        )
+                    // === Back button ===
+                    OutlinedButton(
+                        onClick = onNavigateBack,
+                        shape = RoundedCornerShape(16.dp),
+                    ) {
+                        Text("← Back to Home")
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
-
-                // === Back button ===
-                OutlinedButton(
-                    onClick = onNavigateBack,
-                    shape = RoundedCornerShape(16.dp),
+                // === Celebration overlay layer (confetti) ===
+                AnimatedVisibility(
+                    visible = state.showCelebration,
+                    enter = fadeIn(),
+                    exit = fadeOut(),
                 ) {
-                    Text("← Back to Home")
+                    CelebrationOverlay(
+                        modifier = Modifier.fillMaxSize(),
+                    )
                 }
             }
         }

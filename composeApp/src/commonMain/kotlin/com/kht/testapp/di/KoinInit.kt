@@ -8,7 +8,7 @@ import org.koin.core.KoinApplication
  */
 fun initKoin(): KoinApplication {
     return startKoin {
-        modules(appModule)
+        modules(appModule, platformModule())
     }
 }
 
