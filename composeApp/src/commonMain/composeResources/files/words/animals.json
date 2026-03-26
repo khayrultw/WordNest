@@ -38,6 +38,126 @@
     "audioPath": "pig.mp3",
     "category": "animals",
     "level": 1
+  },
+  {
+    "id": 6,
+    "text": "BEE",
+    "imagePath": "bee.png",
+    "audioPath": "bee.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 7,
+    "text": "ANT",
+    "imagePath": "ant.png",
+    "audioPath": "ant.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 8,
+    "text": "OWL",
+    "imagePath": "owl.png",
+    "audioPath": "owl.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 9,
+    "text": "RAM",
+    "imagePath": "ram.png",
+    "audioPath": "ram.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 10,
+    "text": "FOX",
+    "imagePath": "fox.png",
+    "audioPath": "fox.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 11,
+    "text": "APE",
+    "imagePath": "ape.png",
+    "audioPath": "ape.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 12,
+    "text": "BAT",
+    "imagePath": "bat.png",
+    "audioPath": "bat.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 13,
+    "text": "BUG",
+    "imagePath": "bug.png",
+    "audioPath": "bug.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 14,
+    "text": "CUB",
+    "imagePath": "cub.png",
+    "audioPath": "cub.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 15,
+    "text": "EEL",
+    "imagePath": "eel.png",
+    "audioPath": "eel.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 16,
+    "text": "EMU",
+    "imagePath": "emu.png",
+    "audioPath": "emu.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 17,
+    "text": "EWE",
+    "imagePath": "ewe.png",
+    "audioPath": "ewe.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 18,
+    "text": "FLY",
+    "imagePath": "fly.png",
+    "audioPath": "fly.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 19,
+    "text": "JAY",
+    "imagePath": "jay.png",
+    "audioPath": "jay.mp3",
+    "category": "animals",
+    "level": 1
+  },
+  {
+    "id": 20,
+    "text": "YAK",
+    "imagePath": "yak.png",
+    "audioPath": "yak.mp3",
+    "category": "animals",
+    "level": 1
   }
 ]
 
