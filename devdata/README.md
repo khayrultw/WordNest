@@ -1,15 +1,15 @@
-# 🧒 WordNest — Mobile Word Learning App
+# WordNest — Mobile Word Learning App
 ### A Compose Multiplatform (Kotlin) App for Young Non-English Speakers
 
 ---
 
-## 📌 Overview
+## Overview
 
 WordNest is a simple, visual mobile app designed to help young children (ages 3–7) learn English vocabulary. The child sees a picture, hears the word spoken aloud, and drags shuffled letter tiles to form the correct word. Words repeat intentionally to reinforce memory — each correct answer earns points, and reaching point milestones earns the child a real-world reward chosen by their parent. No reading ability required to play. The app targets both Android and iOS from a single Kotlin codebase using Compose Multiplatform (CMP).
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # Clone the repository
@@ -30,7 +30,7 @@ pod install   # if using CocoaPods
 
 ---
 
-## 🚫 Non-Goals
+## Non-Goals
 
 These are things the app deliberately does **not** do:
 
@@ -44,7 +44,7 @@ These are things the app deliberately does **not** do:
 
 ---
 
-## 🎯 Core Game Mechanic
+## Core Game Mechanic
 
 ```
 1. A picture appears on screen
@@ -61,7 +61,7 @@ No menus to navigate. No instructions to read. The loop is self-explanatory from
 
 ---
 
-## 🏗️ Tech Stack
+## Tech Stack
 
 | Component         | Technology                          |
 |-------------------|-------------------------------------|
@@ -80,7 +80,7 @@ No menus to navigate. No instructions to read. The loop is self-explanatory from
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 wordnest/
@@ -144,7 +144,7 @@ wordnest/
 
 ---
 
-## 📊 Word Data Model
+## Word Data Model
 
 Each word entry in JSON contains:
 
@@ -167,7 +167,7 @@ timesAnsweredWrong → total wrong attempts ever (for parent stats)
 
 ---
 
-## 🔁 Word Repetition System
+## Word Repetition System
 
 The same word intentionally appears multiple times across sessions. This is not a bug — it is the core learning mechanism. Repetition is how young children memorize vocabulary.
 
@@ -195,7 +195,7 @@ Seeing "CAT" five times across five sessions is more effective than seeing it on
 
 ---
 
-## 🪙 Points System
+## Points System
 
 Every correct answer earns points. Points accumulate globally across all sessions and never reset (unless a parent resets them in Settings).
 
@@ -229,7 +229,7 @@ Points are awarded based on the word level (word length). Longer, harder words e
 
 ---
 
-## 🎁 Reward System
+## Reward System
 
 When the child reaches a point milestone, the app signals that they have earned a reward. **What the reward actually is — a sticker, a sweet, extra screen time, a small toy, or anything else — is decided entirely by the parent in Settings.** The app does not define or give the reward itself. It simply tells the child it is time to go and collect it.
 
@@ -241,10 +241,10 @@ These are the default point thresholds. Parents can adjust each threshold in Set
 
 | Milestone | Default Points | Label shown to child |
 |-----------|---------------|----------------------|
-| Reward 1  | 100 points    | "🎉 You earned Reward 1!" |
-| Reward 2  | 200 points    | "🎉 You earned Reward 2!" |
-| Reward 3  | 500 points    | "🎉 You earned Reward 3!" |
-| Reward 4  | 1000 points   | "🎉 You earned Reward 4!" |
+| Reward 1  | 100 points    | " You earned Reward 1!" |
+| Reward 2  | 200 points    | " You earned Reward 2!" |
+| Reward 3  | 500 points    | " You earned Reward 3!" |
+| Reward 4  | 1000 points   | " You earned Reward 4!" |
 
 Parents set up to 4 reward milestones. Each milestone has a configurable point threshold. Unused milestones are simply left blank and never trigger.
 
@@ -422,7 +422,7 @@ Levels are determined purely by word length. The child does not choose a level �
 
 ---
 
-## 🔄 Game Flow (Screen by Screen)
+## Game Flow (Screen by Screen)
 
 ### Screen 1 — Home / Category Select
 - Displays 6 category cards (Animals, Food, Colors, Body, Home, Nature)
@@ -474,7 +474,7 @@ Levels are determined purely by word length. The child does not choose a level �
 
 ---
 
-## ✨ UX Rules
+## UX Rules
 
 | Rule | Reason |
 |------|--------|
@@ -494,7 +494,7 @@ Levels are determined purely by word length. The child does not choose a level �
 
 ---
 
-## 🔊 Audio Requirements
+## Audio Requirements
 
 - One MP3 file per word, recorded by a native English speaker
 - Clear, slow, child-friendly pronunciation
@@ -508,7 +508,7 @@ Levels are determined purely by word length. The child does not choose a level �
 
 ---
 
-## 🖼️ Image Requirements
+## Image Requirements
 
 - One PNG per word, 400×400px, white or transparent background
 - Simple, clear, single-object illustration (no clutter)
@@ -520,7 +520,7 @@ Levels are determined purely by word length. The child does not choose a level �
 
 ---
 
-## 📦 Build Phases
+## Build Phases
 
 ---
 
@@ -641,7 +641,7 @@ Levels are determined purely by word length. The child does not choose a level �
 
 ---
 
-## 📝 Content Summary (All Levels)
+## Content Summary (All Levels)
 
 | Level | Word Length | Words per Category | Total Words |
 |-------|-------------|-------------------|-------------|
@@ -656,7 +656,7 @@ Each word requires: 1 image file + 1 audio file + 1 JSON entry.
 
 ---
 
-## 🧩 Dependencies (libs.versions.toml)
+## Dependencies (libs.versions.toml)
 
 ```toml
 [versions]
@@ -684,7 +684,7 @@ kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-c
 
 ---
 
-## 🗓️ Timeline Summary
+## Timeline Summary
 
 | Phase | Focus                        | Duration  |
 |-------|------------------------------|-----------|
@@ -698,7 +698,7 @@ kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-c
 
 ---
 
-## ✅ Definition of Done
+## Definition of Done
 
 - [ ] All 5 levels playable (3–7 letter words)
 - [ ] All 6 categories with full word content
@@ -741,7 +741,7 @@ Features to consider after the initial 12-week release:
 
 ---
 
-## 📦 Content Pipeline Strategy
+## Content Pipeline Strategy
 
 The app requires ~426 images + ~426 audio files + 26 phonics files + sound effects. This is the largest production risk.
 
